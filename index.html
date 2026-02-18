@@ -1,0 +1,1297 @@
+<!doctype html>  
+<html lang="ru">  
+<head>  
+<meta charset="utf-8" />  
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />  
+<title>Extra Messenger — FULL (Premium + Promos + номера + уникальный @ + личка)</title>  
+<style>  
+  :root{  
+    --bg:#0f172a;--panel:#111827;--card:#1e293b;--me:#2563eb;  
+    --ok:#86efac;--bad:#fca5a5;--btn:#22c55e;--line:rgba(255,255,255,.10);  
+    --tap:44px;  
+  }  
+  *{box-sizing:border-box}  
+  body{margin:0;font-family:system-ui,Arial;background:var(--bg);color:#fff;height:100vh;display:flex;flex-direction:column}  
+  button,input{touch-action:manipulation}  
+  
+  header{  
+    padding:10px 12px;background:var(--panel);display:flex;gap:10px;align-items:center;  
+    border-bottom:1px solid var(--line);flex-wrap:wrap  
+  }  
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}  
+  .tab{height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer;font-weight:900}  
+  .tab.active{background:rgba(255,255,255,.10)}  
+  #status{opacity:.85;font-size:13px}  
+  .spacer{flex:1}  
+  .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;opacity:.95}  
+  .pill b{font-weight:1000}  
+  
+  main{flex:1;min-height:0;position:relative}  
+  .view{position:absolute;inset:0;display:none;min-height:0}  
+  .view.active{display:flex;flex-direction:column}  
+  
+  .listHeader{  
+    padding:10px 12px;background:#0b1220;border-bottom:1px solid var(--line);  
+    display:flex;gap:8px;align-items:center  
+  }  
+  .listHeader input{flex:1;height:var(--tap);border-radius:14px;border:none;outline:none;padding:0 12px}  
+  .listHeader button{  
+    height:var(--tap);min-width:var(--tap);border-radius:14px;border:none;background:var(--btn);  
+    color:#062012;font-weight:1000;cursor:pointer;padding:0 12px  
+  }  
+  .list{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px}  
+  .item{padding:12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer}  
+  .item small{opacity:.75}  
+  .muted{opacity:.85;font-size:12px;line-height:1.35}  
+  
+  .chatHeader{  
+    padding:10px 10px;background:var(--panel);border-bottom:1px solid var(--line);  
+    display:flex;gap:10px;align-items:center  
+  }  
+  .backBtn{  
+    height:var(--tap);width:var(--tap);border-radius:14px;border:1px solid var(--line);  
+    background:transparent;color:#fff;cursor:pointer;font-size:18px;line-height:0  
+  }  
+  .title{font-weight:1000}  
+  .sub{opacity:.8;font-size:12px}  
+  
+  #pinBar{display:none;padding:10px 12px;background:#0b1220;border-bottom:1px solid var(--line);gap:10px;align-items:flex-start}  
+  #pinBar.show{display:flex}  
+  #pinText{opacity:.95;line-height:1.35}  
+  #unpinBtn{  
+    margin-left:auto;height:34px;padding:0 10px;border-radius:12px;border:1px solid var(--line);  
+    background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-weight:900;  
+  }  
+  
+  #feed{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}  
+  .msg{max-width:92%;background:var(--card);border-radius:16px;padding:10px 12px;line-height:1.35}  
+  .me{margin-left:auto;background:var(--me)}  
+  .meta{opacity:.88;font-size:12px;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}  
+  .u{cursor:pointer;font-weight:1000;text-decoration:underline;text-underline-offset:3px}  
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:rgba(255,255,255,.35)}  
+  .dot.on{background:var(--ok)}  
+  .quote{border-left:3px solid rgba(255,255,255,.18);padding-left:10px;margin-bottom:8px;opacity:.95}  
+  .quote small{opacity:.8}  
+  .imgwrap{margin-top:8px}  
+  .imgwrap img{max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.10)}  
+  
+  .actions{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}  
+  .actBtn{height:34px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-weight:1000}  
+  
+  .replyBar{display:none;padding:10px 12px;background:#0b1220;border-top:1px solid var(--line);gap:10px;align-items:center}  
+  .replyBar.show{display:flex}  
+  .replyBar .x{height:32px;width:32px;border-radius:12px;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer}  
+  .replyText{opacity:.9;font-size:12px;line-height:1.2}  
+  
+  .composer{padding:10px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}  
+  .composer input[type="text"]{flex:1;height:var(--tap);border-radius:14px;border:none;outline:none;padding:0 12px}  
+  .composer button{height:var(--tap);min-width:76px;border-radius:14px;border:none;background:var(--btn);color:#08131f;font-weight:1000;cursor:pointer}  
+  .iconBtn{height:var(--tap);width:var(--tap);border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-weight:1000}  
+  input[type="file"]{display:none}  
+  
+  .profileWrap{flex:1;overflow:auto;padding:14px}  
+  .card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}  
+  .field{display:flex;gap:10px;flex-wrap:wrap;align-items:center}  
+  .field input{flex:1;height:var(--tap);border-radius:14px;border:none;outline:none;padding:0 12px;min-width:180px}  
+  .field button{height:var(--tap);border:none;border-radius:14px;background:#3b82f6;color:#fff;font-weight:1000;cursor:pointer;padding:0 14px}  
+  .ok{color:var(--ok);margin-top:8px}  
+  .err{color:var(--bad);margin-top:8px}  
+  
+  /* badges */  
+  .verifyBadge{width:18px;height:18px;vertical-align:-3px;margin-left:4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}  
+  .premiumBadge{width:18px;height:18px;vertical-align:-3px;margin-left:4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}  
+  
+  /* modals */  
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:16px}  
+  .modal.show{display:flex}  
+  .modalCard{width:min(560px,96vw);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px}  
+  .modalTop{display:flex;gap:10px;align-items:center}  
+  .modalClose{margin-left:auto;height:38px;width:38px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-weight:1000}  
+  .modalRow{margin-top:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}  
+  .k{opacity:.75;font-size:12px}  
+  .v{font-weight:1000;margin-top:4px}  
+  
+  @media (min-width: 980px){  
+    main{display:flex;position:static}  
+    .view{position:static;display:flex !important}  
+    #roomsView{width:380px;border-right:1px solid var(--line)}  
+    #channelsView{width:380px;border-right:1px solid var(--line)}  
+    #chatView{flex:1}  
+    #profileView{flex:1}  
+    .backBtn{display:none}  
+  }  
+</style>  
+</head>  
+  
+<body>  
+<header>  
+  <div class="tabs">  
+    <button class="tab active" id="tabChats" type="button">Чаты</button>  
+    <button class="tab" id="tabGlobal" type="button">Глобал</button>  
+    <button class="tab" id="tabChannels" type="button">Каналы</button>  
+    <button class="tab" id="tabProfile" type="button">Профиль</button>  
+  </div>  
+  
+  <span id="status">подключение…</span>  
+  <span class="spacer"></span>  
+  <span class="pill">Online: <b id="onlineCount">0</b></span>  
+  <span class="pill">Я: <b id="nickMini">—</b></span>  
+</header>  
+  
+<main>  
+  <!-- Rooms + user search -->  
+  <section class="view active" id="roomsView">  
+    <div class="listHeader">  
+      <input id="newRoom" placeholder="создать комнату" />  
+      <button id="addRoom" type="button">+</button>  
+    </div>  
+  
+    <div class="listHeader">  
+      <input id="userSearch" placeholder="поиск @username и написать в личку" />  
+      <button id="userSearchBtn" type="button">🔎</button>  
+    </div>  
+  
+    <div class="list" id="roomList"></div>  
+  
+    <div class="listHeader" style="border-top:1px solid var(--line)">  
+      <div class="muted">  
+        Подсказка: люди появляются в поиске, когда они онлайн или уже писали.  
+        Комнаты/каналы публичные (MQTT). Не отправляй секреты.  
+      </div>  
+    </div>  
+  </section>  
+  
+  <!-- Channels list -->  
+  <section class="view" id="channelsView">  
+    <div class="listHeader">  
+      <input id="newChannel" placeholder="создать канал" />  
+      <button id="addChannel" type="button">+</button>  
+    </div>  
+    <div class="list" id="channelList"></div>  
+  </section>  
+  
+  <!-- Chat -->  
+  <section class="view" id="chatView">  
+    <div class="chatHeader">  
+      <button class="backBtn" id="backBtn" type="button">←</button>  
+      <div>  
+        <div class="title" id="chatTitle">—</div>  
+        <div class="sub" id="chatTopic">—</div>  
+      </div>  
+      <div class="pill" id="modePill">—</div>  
+    </div>  
+  
+    <div id="pinBar">  
+      <div id="pinText"></div>  
+      <button id="unpinBtn" type="button">Unpin</button>  
+    </div>  
+  
+    <div id="feed"></div>  
+  
+    <div class="replyBar" id="replyBar">  
+      <button class="x" id="cancelReply" type="button">✕</button>  
+      <div class="replyText" id="replyText">reply…</div>  
+    </div>  
+  
+    <div class="composer">  
+      <button class="iconBtn" id="imgBtn" type="button">🖼</button>  
+      <input type="file" id="imgInput" accept="image/*" />  
+      <input id="text" type="text" placeholder="Сообщение / пост..." />  
+      <button id="send" type="button">Send</button>  
+    </div>  
+  </section>  
+  
+  <!-- Profile -->  
+  <section class="view" id="profileView">  
+    <div class="profileWrap">  
+      <div class="card">  
+        <h3 style="margin:0 0 10px 0">Профиль</h3>  
+  
+        <div style="opacity:.9;margin-bottom:6px">  
+          Номер: <b id="numberPreview">—</b>  
+        </div>  
+  
+        <div style="opacity:.9;margin-bottom:10px">  
+          Подпись: <b id="tagPreview">—</b>  
+        </div>  
+  
+        <div class="field">  
+          <input id="profileNick" placeholder="@username" />  
+          <button id="saveProfileNick" type="button">Сменить</button>  
+        </div>  
+  
+        <div class="field" style="margin-top:12px">  
+          <input id="verifyInput" placeholder="код для красной галочки" />  
+          <button id="getBadgeBtn" type="button">Галочка</button>  
+        </div>  
+  
+        <div id="profileMsg"></div>  
+        <div id="verifyMsg"></div>  
+  
+        <div class="muted" style="margin-top:12px">  
+          Юзернейм: начинается с <b>@</b>, только <b>латиница</b>, цифры и <b>_</b>. Русские нельзя.  
+        </div>  
+      </div>  
+  
+      <div class="card">  
+        <h4 style="margin:0 0 10px 0">💎 Extra Premium — 300₽</h4>  
+        <div class="muted" style="margin-bottom:10px">  
+          Premium даёт: ⭐ уникальный стикер рядом с ником, 🆔 уникальный @username (проверка занятости),  
+          📱 премиум номер <b>+777 000 000</b>.  
+        </div>  
+        <div class="field">  
+          <button id="buyPremiumBtn" type="button" style="background:#f59e0b;color:#000">Купить за 300₽</button>  
+          <button id="removePremiumBtn" type="button" style="background:#dc2626">Убрать Premium</button>  
+        </div>  
+        <div id="premiumMsg"></div>  
+      </div>  
+  
+      <div class="card">  
+        <h4 style="margin:0 0 10px 0">🎟 Промокоды</h4>  
+        <div class="muted" style="margin-bottom:10px">  
+          <b>EXTRAPILO</b> → Premium Extra<br>  
+          <b>EXSTRONEW</b> → номер <b>+20 000 000 000</b>  
+        </div>  
+        <div class="field">  
+          <input id="promoInput" placeholder="Введите промокод" />  
+          <button id="activatePromo" type="button">Активировать</button>  
+        </div>  
+        <div id="promoMsg"></div>  
+      </div>  
+    </div>  
+  </section>  
+</main>  
+  
+<!-- Onboarding modal -->  
+<div id="onboardModal" class="modal" aria-hidden="true">  
+  <div class="modalCard">  
+    <div class="modalTop">  
+      <div style="font-weight:1000">Придумайте юзернейм</div>  
+    </div>  
+  
+    <div class="modalRow">  
+      <div class="k">Чтобы другие люди могли найти вас</div>  
+      <div class="field" style="margin-top:10px">  
+        <input id="onboardNick" placeholder="@username" />  
+        <button id="checkNickBtn" type="button">Проверить</button>  
+      </div>  
+      <div id="onboardMsg" class="muted" style="margin-top:8px"></div>  
+    </div>  
+  
+    <div class="modalRow muted">  
+      Правила: <b>@</b> + латиница/цифры/_ и ник должен быть <b>свободен</b>.  
+      <div style="margin-top:10px">  
+        <button id="claimNickBtn" class="actBtn" type="button" style="height:44px">✅ Занять и войти</button>  
+      </div>  
+    </div>  
+  </div>  
+</div>  
+  
+<!-- User profile modal -->  
+<div id="userModal" class="modal" aria-hidden="true">  
+  <div class="modalCard">  
+    <div class="modalTop">  
+      <div style="font-weight:1000">Профиль пользователя</div>  
+      <button class="modalClose" id="closeUserModal" type="button">✕</button>  
+    </div>  
+  
+    <div class="modalRow">  
+      <div class="k">Ник</div>  
+      <div class="v" id="uNick">—</div>  
+    </div>  
+  
+    <div class="modalRow">  
+      <div class="k">Статус</div>  
+      <div class="v" id="uOnline">—</div>  
+    </div>  
+  
+    <div class="modalRow">  
+      <div class="k">Последний раз был</div>  
+      <div class="v" id="uLast">—</div>  
+    </div>  
+  
+    <div class="modalRow">  
+      <button id="dmBtn" class="actBtn" type="button" style="height:44px;width:100%">✉️ Написать в личку</button>  
+    </div>  
+  </div>  
+</div>  
+  
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>  
+<script>  
+/* =========================  
+   STORAGE + HELPERS  
+========================= */  
+const Store = {  
+  get(k, def){ try{ const v = localStorage.getItem(k); return v===null?def:v; }catch{return def;} },  
+  set(k, v){ try{ localStorage.setItem(k, v); }catch{} },  
+  getJson(k, def){ try{ const v = localStorage.getItem(k); return v?JSON.parse(v):def; }catch{return def;} },  
+  setJson(k, obj){ try{ localStorage.setItem(k, JSON.stringify(obj)); }catch{} },  
+};  
+const $ = id => document.getElementById(id);  
+const now = ()=> Date.now();  
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));  
+function isValidUsername(u){ return /^@[A-Za-z0-9_]+$/.test(String(u||"")); }  
+  
+/* Красная галочка */  
+function verifiedSVG(){  
+  return `<svg class="verifyBadge" viewBox="0 0 24 24" aria-label="verified" role="img">  
+    <path fill="#ef4444" d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.8 8.6 1.51 6.71 4.71l-3.61.82.34 3.69L1 12l2.44 2.79-.34 3.69 3.61.82 1.89 3.2L12 21.2l3.4 1.29 1.89-3.2 3.61-.82-.34-3.69L23 12z"/>  
+    <path fill="#ffffff" d="M10.09 17.59 6.5 14l1.41-1.41 2.18 2.17 5.59-5.59L17.09 10l-7 7z"/>  
+  </svg>`;  
+}  
+/* Premium sticker */  
+function premiumSVG(){  
+  return `<svg class="premiumBadge" viewBox="0 0 24 24" aria-label="premium" role="img">  
+    <path fill="#f59e0b" d="M12 2l2.4 6.2 6.6.4-5.1 4.1 1.7 6.4L12 15.8 6.4 19.1l1.7-6.4L3 8.6l6.6-.4L12 2z"/>  
+  </svg>`;  
+}  
+  
+/* =========================  
+   CONFIG / TOPICS  
+========================= */  
+const BROKERS = [  
+  "wss://test.mosquitto.org:8081/mqtt",  
+  "wss://broker.hivemq.com:8884/mqtt"  
+];  
+const NS = "extra"; // общий namespace  
+  
+const GLOBAL_ROOM_ID = "global";  
+const TOPIC_CHAT  = (roomId)=> `${NS}/chat/${roomId}`;  
+const TOPIC_DM    = (dmId)=>  `${NS}/dm/${dmId}`;  
+const TOPIC_PIN   = (key)=>   `${NS}/pin/${key}`;      // retained  
+const TOPIC_PRES  = (cid)=>   `${NS}/presence/${cid}`; // retained  
+const TOPIC_POSTS = (chId)=>  `${NS}/channel/${chId}/posts`;  
+const TOPIC_SUBS  = (chId)=>  `${NS}/channel/${chId}/subs`;      // retained  
+const TOPIC_REACT = (chId,p)=>`${NS}/channel/${chId}/react/${p}`;// retained  
+  
+// Реестр уникальных ников (retained)  
+const TOPIC_USER = (username)=> `${NS}/users/${username}`; // retained  
+const TOPIC_USER_WILDCARD = `${NS}/users/+`;  
+  
+/* =========================  
+   IDENTITY / PREMIUM / NUMBER / BADGE  
+========================= */  
+let clientId = Store.get("clientId", "");  
+if(!clientId){  
+  clientId = "cid_" + Math.random().toString(16).slice(2) + "_" + now().toString(16);  
+  Store.set("clientId", clientId);  
+}  
+  
+let nick = Store.get("nick", "");  
+if(!isValidUsername(nick)) nick = ""; // заставим онбординг  
+  
+let hasBadge = Store.get("hasBadge","false")==="true";  
+let isPremium = Store.get("isPremium","false")==="true";  
+  
+// Виртуальный номер (по умолчанию +888 888 888)  
+let virtualNumber = Store.get("virtualNumber", "");  
+if(!virtualNumber){  
+  virtualNumber = "+888 888 888";  
+  Store.set("virtualNumber", virtualNumber);  
+}  
+  
+// Premium номер  
+const PREMIUM_NUMBER = "+777 000 000";  
+  
+function setNumber(n){  
+  virtualNumber = n;  
+  Store.set("virtualNumber", virtualNumber);  
+  const el = $("numberPreview");  
+  if(el) el.textContent = virtualNumber;  
+}  
+  
+function myTagHTML(){  
+  const parts = [];  
+  parts.push(esc(nick || "—"));  
+  if(hasBadge) parts.push(verifiedSVG());  
+  if(isPremium) parts.push(premiumSVG());  
+  return parts.join(" ");  
+}  
+  
+function syncProfileUI(){  
+  $("nickMini").innerHTML = nick ? (esc(nick) + (hasBadge?verifiedSVG():"") + (isPremium?premiumSVG():"")) : "—";  
+  $("profileNick").value = nick || "";  
+  $("tagPreview").innerHTML = myTagHTML();  
+  $("numberPreview").textContent = virtualNumber || "—";  
+}  
+  
+/* =========================  
+   LISTS  
+========================= */  
+const DEFAULT_ROOMS = [  
+  { id:"friends", name:"Друзья", desc:"общий чат для друзей" },  
+  { id:"games", name:"Игры", desc:"игровые обсуждения" },  
+  { id:"music", name:"Музыка", desc:"музыка и клипы" }  
+];  
+const DEFAULT_CHANNELS = [  
+  { id:"news", name:"Новости", desc:"посты и реакции" },  
+  { id:"memes", name:"Мемы", desc:"всё подряд 😄" },  
+  { id:"extra", name:"Экстра", desc:"канал Экстра" }  
+];  
+  
+let rooms = Store.getJson("rooms", DEFAULT_ROOMS); if(!Array.isArray(rooms)||rooms.length===0) rooms = DEFAULT_ROOMS;  
+let channels = Store.getJson("channels", DEFAULT_CHANNELS); if(!Array.isArray(channels)||channels.length===0) channels = DEFAULT_CHANNELS;  
+  
+let mode = "chats"; // chats|global|channels|dm  
+let activeRoomId = Store.get("activeRoomId", rooms[0]?.id || "friends");  
+let activeChannelId = Store.get("activeChannelId", channels[0]?.id || "news");  
+let activeDmUser = "";  
+let activeDmId = "";  
+  
+/* =========================  
+   PRESENCE + DIRECTORY (SEARCH)  
+========================= */  
+const presence = new Map(); // cid -> {nick, ts}  
+const userDir = new Map();  // username -> {cid, ts} from retained registry  
+const ONLINE_TTL_MS = 30000;  
+  
+function recomputeOnline(){  
+  const t = now();  
+  for(const [cid, p] of presence.entries()){  
+    if(!p || !p.ts || (t - p.ts) > ONLINE_TTL_MS) presence.delete(cid);  
+  }  
+  $("onlineCount").textContent = String(presence.size);  
+}  
+setInterval(recomputeOnline, 2000);  
+  
+function dotOnlineForNick(n){  
+  const t = now();  
+  for(const p of presence.values()){  
+    if(p && p.nick===n && (t - p.ts) <= ONLINE_TTL_MS) return true;  
+  }  
+  return false;  
+}  
+  
+/* =========================  
+   UI NAV  
+========================= */  
+function setActiveTab(tabId){  
+  ["tabChats","tabGlobal","tabChannels","tabProfile"].forEach(id=>$(id).classList.toggle("active", id===tabId));  
+}  
+function showView(which){  
+  $("roomsView").classList.toggle("active", which==="rooms");  
+  $("channelsView").classList.toggle("active", which==="channels");  
+  $("chatView").classList.toggle("active", which==="chat");  
+  $("profileView").classList.toggle("active", which==="profile");  
+}  
+  
+$("tabChats").onclick = ()=>{ mode="chats"; setActiveTab("tabChats"); renderRooms(); joinCurrent(); showView("rooms"); };  
+$("tabGlobal").onclick = ()=>{ mode="global"; setActiveTab("tabGlobal"); joinCurrent(); showView("chat"); };  
+$("tabChannels").onclick = ()=>{ mode="channels"; setActiveTab("tabChannels"); renderChannels(); joinCurrent(); showView("channels"); };  
+$("tabProfile").onclick = ()=>{ setActiveTab("tabProfile"); showView("profile"); };  
+$("backBtn").onclick = ()=>{ if(mode==="channels") showView("channels"); else showView("rooms"); };  
+  
+/* =========================  
+   ONBOARDING (unique username)  
+========================= */  
+let onboardCandidate = "";  
+let onboardOk = false;  
+  
+function openOnboard(){  
+  $("onboardModal").classList.add("show");  
+  $("onboardModal").setAttribute("aria-hidden","false");  
+  $("onboardNick").value = "";  
+  $("onboardMsg").innerHTML = "Введите ник и нажмите “Проверить”.";  
+  onboardCandidate = "";  
+  onboardOk = false;  
+}  
+function closeOnboard(){  
+  $("onboardModal").classList.remove("show");  
+  $("onboardModal").setAttribute("aria-hidden","true");  
+}  
+  
+function checkUsernameAvailable(username){  
+  return new Promise((resolve)=>{  
+    if(!client || !client.connected) return resolve({ok:false, reason:"Нет подключения"});  
+    if(!isValidUsername(username)) return resolve({ok:false, reason:"Неверный формат"});  
+  
+    const topic = TOPIC_USER(username);  
+    let done = false;  
+  
+    const handler = (t, payload)=>{  
+      if(t !== topic) return;  
+      try{  
+        const data = JSON.parse(payload.toString());  
+        if(data && data.cid && data.cid === clientId){  
+          done = true; client.removeListener("message", handler);  
+          return resolve({ok:true, reason:"Это ваш ник (уже занят вами)"});  
+        }  
+        done = true; client.removeListener("message", handler);  
+        return resolve({ok:false, reason:"Ник занят"});  
+      }catch{  
+        done = true; client.removeListener("message", handler);  
+        return resolve({ok:false, reason:"Ник занят/битые данные"});  
+      }  
+    };  
+  
+    client.on("message", handler);  
+    sub(topic);  
+  
+    setTimeout(()=>{  
+      if(done) return;  
+      client.removeListener("message", handler);  
+      resolve({ok:true, reason:"Свободно"});  
+    }, 900);  
+  });  
+}  
+  
+function claimUsername(username){  
+  if(!client || !client.connected) return false;  
+  const payload = JSON.stringify({type:"user", nick: username, cid: clientId, ts: now()});  
+  client.publish(TOPIC_USER(username), payload, {qos:0, retain:true});  
+  return true;  
+}  
+  
+$("checkNickBtn").onclick = async ()=>{  
+  const val = $("onboardNick").value.trim();  
+  $("onboardMsg").innerHTML = "Проверяю…";  
+  const res = await checkUsernameAvailable(val);  
+  if(res.ok){  
+    onboardCandidate = val;  
+    onboardOk = true;  
+    $("onboardMsg").innerHTML = `<span style="color:var(--ok);font-weight:900">✅ Свободно!</span> Нажми “Занять и войти”.`;  
+  }else{  
+    onboardCandidate = "";  
+    onboardOk = false;  
+    $("onboardMsg").innerHTML = `<span style="color:var(--bad);font-weight:900">❌ ${esc(res.reason)}</span>`;  
+  }  
+};  
+  
+$("claimNickBtn").onclick = async ()=>{  
+  if(!onboardOk || !onboardCandidate){  
+    $("onboardMsg").innerHTML = `<span style="color:var(--bad);font-weight:900">Сначала проверь ник</span>`;  
+    return;  
+  }  
+  const again = await checkUsernameAvailable(onboardCandidate);  
+  if(!again.ok){  
+    onboardOk = false;  
+    $("onboardMsg").innerHTML = `<span style="color:var(--bad);font-weight:900">❌ Уже заняли. Придумай другой</span>`;  
+    return;  
+  }  
+  claimUsername(onboardCandidate);  
+  nick = onboardCandidate;  
+  Store.set("nick", nick);  
+  syncProfileUI();  
+  closeOnboard();  
+  publishPresence();  
+};  
+  
+/* =========================  
+   USER PROFILE MODAL + DM  
+========================= */  
+function dmIdFor(a,b){  
+  const x = String(a||"");  
+  const y = String(b||"");  
+  return [x,y].sort().join("__");  
+}  
+function openDM(other){  
+  if(!isValidUsername(nick)){ openOnboard(); return; }  
+  if(!isValidUsername(other) || other===nick){ alert("Нельзя открыть личку"); return; }  
+  mode = "dm";  
+  activeDmUser = other;  
+  activeDmId = dmIdFor(nick, other);  
+  setActiveTab("tabChats");  
+  joinCurrent();  
+  showView("chat");  
+}  
+  
+function openUserProfile(user){  
+  const info = userDir.get(user) || {};  
+  const online = dotOnlineForNick(user);  
+  $("uNick").innerHTML = esc(user);  
+  $("uOnline").textContent = online ? "🟢 онлайн" : "⚪ офлайн";  
+  $("uLast").textContent = info.ts ? new Date(info.ts).toLocaleString() : "—";  
+  $("dmBtn").onclick = ()=>{ closeUserProfile(); openDM(user); };  
+  $("userModal").classList.add("show");  
+  $("userModal").setAttribute("aria-hidden","false");  
+}  
+function closeUserProfile(){  
+  $("userModal").classList.remove("show");  
+  $("userModal").setAttribute("aria-hidden","true");  
+}  
+$("closeUserModal").onclick = closeUserProfile;  
+$("userModal").addEventListener("click", (e)=>{ if(e.target === $("userModal")) closeUserProfile(); });  
+  
+function searchUsers(q){  
+  q = String(q||"").trim();  
+  if(!q) return [];  
+  if(!q.startsWith("@")) q = "@"+q;  
+  q = q.toLowerCase();  
+  const out = [];  
+  for(const u of userDir.keys()){  
+    if(String(u).toLowerCase().includes(q)) out.push(u);  
+  }  
+  out.sort();  
+  return out.slice(0, 20);  
+}  
+function renderSearchResults(results){  
+  const el = $("roomList");  
+  const prev = el.querySelector("[data-search-results]");  
+  if(prev) prev.remove();  
+  if(!results.length) return;  
+  
+  const box = document.createElement("div");  
+  box.className = "item";  
+  box.setAttribute("data-search-results","1");  
+  box.innerHTML = `<b>Результаты поиска</b><br><small>нажми, чтобы открыть личку</small>`;  
+  
+  results.forEach(u=>{  
+    const row = document.createElement("div");  
+    row.className = "item";  
+    row.style.marginTop = "8px";  
+    const online = dotOnlineForNick(u) ? "🟢" : "⚪";  
+    row.innerHTML = `<b>${online} ${esc(u)}</b><br><small>написать в личку</small>`;  
+    row.onclick = ()=> openDM(u);  
+    box.appendChild(row);  
+  });  
+  
+  el.prepend(box);  
+}  
+$("userSearchBtn").onclick = ()=> renderSearchResults(searchUsers($("userSearch").value));  
+$("userSearch").addEventListener("input", ()=> renderSearchResults(searchUsers($("userSearch").value)));  
+  
+/* =========================  
+   ROOMS / CHANNELS RENDER  
+========================= */  
+function renderRooms(){  
+  const el = $("roomList");  
+  el.innerHTML = "";  
+  rooms.forEach(r=>{  
+    const d = document.createElement("div");  
+    d.className = "item";  
+    d.innerHTML = `<b>${esc(r.name)}</b><br><small>${esc(r.desc||"")}</small>`;  
+    d.onclick = ()=>{  
+      if(mode!=="chats") return;  
+      activeRoomId = r.id;  
+      Store.set("activeRoomId", activeRoomId);  
+      joinCurrent();  
+      showView("chat");  
+    };  
+    el.appendChild(d);  
+  });  
+}  
+  
+function renderChannels(){  
+  const el = $("channelList");  
+  el.innerHTML = "";  
+  channels.forEach(c=>{  
+    const d = document.createElement("div");  
+    d.className = "item";  
+    d.innerHTML = `<b>#${esc(c.name)}</b><br><small>${esc(c.desc||"")}</small>`;  
+    d.onclick = ()=>{  
+      if(mode!=="channels") return;  
+      activeChannelId = c.id;  
+      Store.set("activeChannelId", activeChannelId);  
+      joinCurrent();  
+      showView("chat");  
+    };  
+    el.appendChild(d);  
+  });  
+}  
+  
+function safeId(prefix, name){  
+  const base = String(name||"").toLowerCase().replace(/\s+/g,"_").replace(/[^a-z0-9_]/g,"").slice(0,28);  
+  return base ? prefix+base : prefix+Math.random().toString(16).slice(2,8);  
+}  
+$("addRoom").onclick = ()=>{  
+  const name = $("newRoom").value.trim();  
+  if(!name) return;  
+  let id = safeId("room_", name);  
+  if(rooms.some(x=>x.id===id)) id += "_"+Math.random().toString(16).slice(2,5);  
+  rooms.unshift({id, name, desc:"моя комната"});  
+  Store.setJson("rooms", rooms);  
+  $("newRoom").value = "";  
+  mode="chats"; setActiveTab("tabChats");  
+  activeRoomId = id; Store.set("activeRoomId", activeRoomId);  
+  renderRooms(); joinCurrent(); showView("chat");  
+};  
+$("addChannel").onclick = ()=>{  
+  const name = $("newChannel").value.trim();  
+  if(!name) return;  
+  let id = safeId("ch_", name);  
+  if(channels.some(x=>x.id===id)) id += "_"+Math.random().toString(16).slice(2,5);  
+  channels.unshift({id, name, desc:"мой канал"});  
+  Store.setJson("channels", channels);  
+  $("newChannel").value = "";  
+  mode="channels"; setActiveTab("tabChannels");  
+  activeChannelId = id; Store.set("activeChannelId", activeChannelId);  
+  renderChannels(); joinCurrent(); showView("chat");  
+};  
+  
+/* =========================  
+   CHAT: REPLY / IMAGE / PIN / CHANNELS  
+========================= */  
+let replyTo = null;  
+function setReply(msg){  
+  replyTo = msg;  
+  $("replyBar").classList.add("show");  
+  $("replyText").textContent = `Ответ: ${msg.user} — ${msg.text.slice(0,80)}${msg.text.length>80?"…":""}`;  
+}  
+function clearReply(){  
+  replyTo = null;  
+  $("replyBar").classList.remove("show");  
+}  
+$("cancelReply").onclick = clearReply;  
+  
+let pendingImageDataUrl = null;  
+$("imgBtn").onclick = ()=> $("imgInput").click();  
+$("imgInput").addEventListener("change", (e)=>{  
+  const file = e.target.files && e.target.files[0];  
+  if(!file) return;  
+  const reader = new FileReader();  
+  reader.onload = ()=>{  
+    pendingImageDataUrl = reader.result;  
+    $("text").value = ($("text").value.trim() ? $("text").value.trim()+" " : "") + "[image]";  
+  };  
+  reader.readAsDataURL(file);  
+  e.target.value = "";  
+});  
+  
+function clearFeed(){ $("feed").innerHTML = ""; }  
+  
+/* PIN */  
+let currentPinTopic = null;  
+function showPin(pinObj){  
+  if(!pinObj || !pinObj.text){  
+    $("pinBar").classList.remove("show");  
+    $("pinText").innerHTML = "";  
+    return;  
+  }  
+  $("pinBar").classList.add("show");  
+  const who = pinObj.user ? `<b>${esc(pinObj.user)}</b>` : "<b>system</b>";  
+  const quote = pinObj.text ? esc(pinObj.text) : "";  
+  $("pinText").innerHTML = `📌 Закреп: ${who}<br><span style="opacity:.9">${quote}</span>`;  
+}  
+$("unpinBtn").onclick = ()=>{  
+  if(!client || !client.connected || !currentPinTopic) return;  
+  client.publish(currentPinTopic, "", {qos:0, retain:true});  
+  showPin(null);  
+};  
+  
+/* channel subs + reacts */  
+let subsTopic = null;  
+let subsCount = 0;  
+const reactCounts = new Map();  
+function updateSubsBadges(){  
+  document.querySelectorAll("[data-subs]").forEach(el=> el.textContent = String(subsCount));  
+}  
+function updateReactUI(postId, count){  
+  document.querySelectorAll(`.msg[data-id="${postId}"] [data-react]`).forEach(el=> el.textContent = String(count));  
+}  
+function incSubs(){  
+  if(!client || !client.connected || !subsTopic) return;  
+  subsCount += 1;  
+  updateSubsBadges();  
+  client.publish(subsTopic, JSON.stringify({type:"subs", count:subsCount, ts:now()}), {qos:0, retain:true});  
+}  
+function incReact(postId){  
+  if(!client || !client.connected || mode!=="channels") return;  
+  const cur = reactCounts.get(postId) || 0;  
+  const next = cur + 1;  
+  reactCounts.set(postId, next);  
+  updateReactUI(postId, next);  
+  client.publish(TOPIC_REACT(activeChannelId, postId), JSON.stringify({type:"react", postId, count:next, ts:now()}), {qos:0, retain:true});  
+}  
+  
+/* render msg/post */  
+function nameBadgesHTML(user){  
+  // из сообщений не знаем, есть ли у него премиум/галочка — показываем только НАШИ (простая версия)  
+  // но: если это мы — покажем наши бейджи  
+  if(user === nick){  
+    return (hasBadge?verifiedSVG():"") + (isPremium?premiumSVG():"");  
+  }  
+  return "";  
+}  
+  
+function renderMessage(msg, isMe){  
+  const div = document.createElement("div");  
+  div.className = "msg" + (isMe ? " me" : "");  
+  div.dataset.id = msg.id;  
+  
+  const online = dotOnlineForNick(msg.user);  
+  const dot = `<span class="dot ${online?"on":""}"></span>`;  
+  
+  const replyHtml = msg.replyTo  
+    ? `<div class="quote"><small>Ответ на ${esc(msg.replyTo.user)}</small><br>${esc(msg.replyTo.text)}</div>`  
+    : "";  
+  
+  const imgHtml = msg.image ? `<div class="imgwrap"><img alt="img" src="${msg.image}"></div>` : "";  
+  
+  div.innerHTML = `  
+    <div class="meta">  
+      ${dot}  
+      <span class="u">${esc(msg.user)}</span>  
+      ${nameBadgesHTML(msg.user)}  
+      <span style="opacity:.75">• ${new Date(msg.ts||Date.now()).toLocaleTimeString()}</span>  
+    </div>  
+    ${replyHtml}  
+    <div>${esc(msg.text||"")}</div>  
+    ${imgHtml}  
+    <div class="actions">  
+      <button class="actBtn" type="button" data-act="reply">↩ Reply</button>  
+      <button class="actBtn" type="button" data-act="pin">📌 Pin</button>  
+    </div>  
+  `;  
+  
+  div.querySelector(".u").onclick = ()=> openUserProfile(msg.user);  
+  
+  div.querySelector('[data-act="reply"]').onclick = ()=>{  
+    setReply({ id: msg.id, user: msg.user, text: (msg.text||"").slice(0,120) });  
+    showView("chat");  
+    $("text").focus();  
+  };  
+  div.querySelector('[data-act="pin"]').onclick = ()=> publishPin(msg);  
+  
+  $("feed").appendChild(div);  
+  div.scrollIntoView({block:"end"});  
+}  
+  
+function renderPost(post){  
+  const div = document.createElement("div");  
+  div.className = "msg";  
+  div.dataset.id = post.id;  
+  
+  const online = dotOnlineForNick(post.user);  
+  const dot = `<span class="dot ${online?"on":""}"></span>`;  
+  const count = reactCounts.get(post.id) || 0;  
+  const imgHtml = post.image ? `<div class="imgwrap"><img alt="img" src="${post.image}"></div>` : "";  
+  
+  div.innerHTML = `  
+    <div class="meta">  
+      ${dot}  
+      <span class="u">${esc(post.user)}</span>  
+      ${nameBadgesHTML(post.user)}  
+      <span style="opacity:.75">• ${new Date(post.ts||Date.now()).toLocaleTimeString()}</span>  
+    </div>  
+    <div>${esc(post.text||"")}</div>  
+    ${imgHtml}  
+    <div class="actions">  
+      <button class="actBtn" type="button" data-act="react">🔥 Реакция: <span data-react>${count}</span></button>  
+      <button class="actBtn" type="button" data-act="sub">➕ Подписчик</button>  
+      <span class="actBtn" style="cursor:default">subs: <b data-subs>${subsCount}</b></span>  
+      <button class="actBtn" type="button" data-act="pin">📌 Pin</button>  
+    </div>  
+  `;  
+  
+  div.querySelector(".u").onclick = ()=> openUserProfile(post.user);  
+  div.querySelector('[data-act="react"]').onclick = ()=> incReact(post.id);  
+  div.querySelector('[data-act="sub"]').onclick = ()=> incSubs();  
+  div.querySelector('[data-act="pin"]').onclick = ()=> publishPin(post);  
+  
+  $("feed").appendChild(div);  
+  div.scrollIntoView({block:"end"});  
+}  
+  
+/* =========================  
+   MQTT CONNECT + JOIN  
+========================= */  
+let client = null;  
+let currentTopic = null;  
+let pinTopic = null;  
+  
+function setStatus(t){ $("status").textContent = t; }  
+  
+function sub(t){ try{ client && client.subscribe(t,{qos:0}); }catch{} }  
+function unsub(t){ try{ client && client.unsubscribe(t); }catch{} }  
+  
+function publishPresence(){  
+  if(!client || !client.connected || !isValidUsername(nick)) return;  
+  client.publish(TOPIC_PRES(clientId), JSON.stringify({type:"presence", cid:clientId, nick, ts:now()}), {qos:0, retain:true});  
+}  
+  
+function publishPin(obj){  
+  if(!client || !client.connected || !pinTopic) return;  
+  client.publish(pinTopic, JSON.stringify({  
+    type:"pin",  
+    id: obj.id,  
+    user: obj.user,  
+    text: (obj.text||"").slice(0, 220),  
+    ts: now()  
+  }), {qos:0, retain:true});  
+}  
+  
+function joinTopic(newTopic, title, pill, pinKey){  
+  if(!client || !client.connected) return;  
+  
+  if(currentTopic) unsub(currentTopic);  
+  if(pinTopic) unsub(pinTopic);  
+  if(subsTopic) unsub(subsTopic);  
+  
+  currentTopic = newTopic;  
+  
+  pinTopic = TOPIC_PIN(pinKey);  
+  currentPinTopic = pinTopic;  
+  
+  // reset channel state  
+  subsTopic = null;  
+  subsCount = 0;  
+  reactCounts.clear();  
+  
+  clearFeed();  
+  $("chatTitle").textContent = title;  
+  $("chatTopic").textContent = newTopic;  
+  $("modePill").textContent = pill;  
+  
+  sub(currentTopic);  
+  sub(pinTopic);  
+  showPin(null);  
+  
+  if(pill === "канал"){  
+    subsTopic = TOPIC_SUBS(activeChannelId);  
+    sub(subsTopic);  
+  }  
+}  
+  
+function joinCurrent(){  
+  if(!client || !client.connected) return;  
+  
+  if(mode === "dm"){  
+    joinTopic(  
+      TOPIC_DM(activeDmId),  
+      `👤 Личка: ${activeDmUser}`,  
+      "личка",  
+      `dm_${activeDmId}`  
+    );  
+    return;  
+  }  
+  
+  if(mode === "global"){  
+    joinTopic(  
+      TOPIC_CHAT(GLOBAL_ROOM_ID),  
+      "🌍 Глобальный чат",  
+      "глобал",  
+      `chat_${GLOBAL_ROOM_ID}`  
+    );  
+    return;  
+  }  
+  
+  if(mode === "channels"){  
+    const ch = channels.find(x=>x.id===activeChannelId) || channels[0];  
+    activeChannelId = ch.id;  
+    Store.set("activeChannelId", activeChannelId);  
+    joinTopic(  
+      TOPIC_POSTS(activeChannelId),  
+      `📣 #${ch.name}`,  
+      "канал",  
+      `channel_${activeChannelId}`  
+    );  
+    return;  
+  }  
+  
+  const r = rooms.find(x=>x.id===activeRoomId) || rooms[0];  
+  activeRoomId = r.id;  
+  Store.set("activeRoomId", activeRoomId);  
+  joinTopic(  
+    TOPIC_CHAT(activeRoomId),  
+    `💬 ${r.name}`,  
+    "чат",  
+    `chat_${activeRoomId}`  
+  );  
+}  
+  
+let connectedOnce = false;  
+  
+function connectToBroker(i){  
+  if(typeof mqtt === "undefined"){ setStatus("mqtt.js не загрузился"); return; }  
+  if(i >= BROKERS.length){ setStatus("не удалось подключиться ❌"); return; }  
+  
+  const url = BROKERS[i];  
+  setStatus(`подключение… (${i+1}/${BROKERS.length})`);  
+  
+  try{ if(client){ try{ client.end(true); }catch{} client=null; } }catch{}  
+  
+  client = mqtt.connect(url, {  
+    clientId: "cp_"+Math.random().toString(16).slice(2),  
+    clean:true,  
+    reconnectPeriod:1500,  
+    connectTimeout:8000  
+  });  
+  
+  const failTimer = setTimeout(()=>{  
+    if(!client || client.connected) return;  
+    setStatus("таймаут, другой брокер…");  
+    try{ client.end(true); }catch{}  
+    connectToBroker(i+1);  
+  }, 9000);  
+  
+  client.on("connect", ()=>{  
+    clearTimeout(failTimer);  
+    connectedOnce = true;  
+    setStatus("подключено ✅");  
+  
+    // subscribe core  
+    sub(`${NS}/presence/+`);  
+    sub(TOPIC_USER_WILDCARD);  
+  
+    renderRooms();  
+    renderChannels();  
+    joinCurrent();  
+  
+    syncProfileUI();  
+  
+    // if no nick => onboarding  
+    if(!isValidUsername(nick)){  
+      openOnboard();  
+    }else{  
+      // refresh claim + presence  
+      claimUsername(nick);  
+      publishPresence();  
+    }  
+  
+    // heartbeats  
+    setInterval(()=>{ publishPresence(); }, 5000);  
+    setInterval(()=>{ if(isValidUsername(nick)) claimUsername(nick); }, 15000);  
+  });  
+  
+  client.on("reconnect", ()=> setStatus("переподключение…"));  
+  client.on("offline", ()=>{  
+    setStatus("офлайн…");  
+    if(!connectedOnce){  
+      try{ client.end(true); }catch{}  
+      connectToBroker(i+1);  
+    }  
+  });  
+  client.on("error", ()=>{  
+    if(!connectedOnce){  
+      setStatus("ошибка, пробую другой…");  
+      try{ client.end(true); }catch{}  
+      connectToBroker(i+1);  
+    }else{  
+      setStatus("ошибка подключения");  
+    }  
+  });  
+  
+  client.on("message", (topic, payload)=>{  
+    // Presence  
+    if(topic.startsWith(`${NS}/presence/`)){  
+      try{  
+        const p = JSON.parse(payload.toString());  
+        if(p && p.type==="presence" && p.cid){  
+          presence.set(p.cid, {nick:p.nick, ts:p.ts||now()});  
+          recomputeOnline();  
+          // подсветим что пользователь "существует" для поиска  
+          if(p.nick) userDir.set(p.nick, {cid:p.cid||"", ts:p.ts||now()});  
+        }  
+      }catch{}  
+      return;  
+    }  
+  
+    // User registry retained  
+    if(topic.startsWith(`${NS}/users/`)){  
+      try{  
+        const u = JSON.parse(payload.toString());  
+        if(u && u.nick){  
+          userDir.set(u.nick, {cid:u.cid||"", ts:u.ts||now()});  
+        }  
+      }catch{}  
+      return;  
+    }  
+  
+    // Pin retained  
+    if(pinTopic && topic === pinTopic){  
+      if(!payload || payload.length===0){ showPin(null); return; }  
+      try{  
+        const pin = JSON.parse(payload.toString());  
+        if(pin && pin.type==="pin") showPin(pin);  
+      }catch{ showPin(null); }  
+      return;  
+    }  
+  
+    // Channel subs retained  
+    if(subsTopic && topic === subsTopic){  
+      if(!payload || payload.length===0) return;  
+      try{  
+        const s = JSON.parse(payload.toString());  
+        if(s && typeof s.count === "number"){  
+          subsCount = s.count;  
+          updateSubsBadges();  
+        }  
+      }catch{}  
+      return;  
+    }  
+  
+    // Channel react retained  
+    if(mode==="channels" && topic.startsWith(`${NS}/channel/${activeChannelId}/react/`)){  
+      if(!payload || payload.length===0) return;  
+      try{  
+        const r = JSON.parse(payload.toString());  
+        if(r && r.postId && typeof r.count==="number"){  
+          reactCounts.set(r.postId, r.count);  
+          updateReactUI(r.postId, r.count);  
+        }  
+      }catch{}  
+      return;  
+    }  
+  
+    // Main feed  
+    if(topic !== currentTopic) return;  
+  
+    let msg;  
+    try{ msg = JSON.parse(payload.toString()); }catch{ return; }  
+    if(!msg || !msg.user) return;  
+  
+    // add to directory for search  
+    userDir.set(msg.user, {cid: msg.clientId||"", ts: msg.ts||now()});  
+  
+    const isMe = (msg.clientId && msg.clientId === clientId);  
+  
+    if(mode==="channels" && msg.type==="post" && msg.id){  
+      sub(TOPIC_REACT(activeChannelId, msg.id));  
+      renderPost(msg);  
+      return;  
+    }  
+    if(msg.type==="chat" && msg.id){  
+      renderMessage(msg, isMe);  
+      return;  
+    }  
+  });  
+}  
+  
+/* =========================  
+   SEND  
+========================= */  
+function send(){  
+  const raw = $("text").value.trim();  
+  const hasImage = !!pendingImageDataUrl;  
+  const cleanText = raw.replace("[image]","").trim();  
+  const hasText = !!cleanText;  
+  
+  if(!hasText && !hasImage) return;  
+  
+  if(!isValidUsername(nick)){  
+    openOnboard();  
+    return;  
+  }  
+  if(!client || !client.connected || !currentTopic) return;  
+  
+  const msg = {  
+    id: (mode==="channels" ? "p_" : "m_") + Math.random().toString(16).slice(2) + "_" + now().toString(16),  
+    type: (mode==="channels" ? "post" : "chat"),  
+    user: nick,  
+    ts: now(),  
+    clientId,  
+    text: hasText ? cleanText : "",  
+    image: hasImage ? pendingImageDataUrl : null,  
+    replyTo: replyTo ? { id: replyTo.id, user: replyTo.user, text: replyTo.text } : null  
+  };  
+  
+  $("text").value = "";  
+  pendingImageDataUrl = null;  
+  clearReply();  
+  
+  client.publish(currentTopic, JSON.stringify(msg), {qos:0, retain:false});  
+}  
+$("send").onclick = send;  
+$("text").addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); send(); } });  
+  
+/* =========================  
+   PROFILE: смена ника (уникально), галочка, премиум, промо  
+========================= */  
+const SECRET_BADGE_CODE = "extra"; // код на красную галочку (как раньше)  
+  
+$("saveProfileNick").onclick = async ()=>{  
+  const val = $("profileNick").value.trim();  
+  $("profileMsg").innerHTML = "";  
+  if(!isValidUsername(val)){  
+    $("profileMsg").innerHTML = `<div class="err">Ник неверный: нужен @ и только латиница/цифры/_</div>`;  
+    return;  
+  }  
+  if(!client || !client.connected){  
+    $("profileMsg").innerHTML = `<div class="err">Нет подключения — нельзя сменить ник</div>`;  
+    return;  
+  }  
+  if(val === nick){  
+    $("profileMsg").innerHTML = `<div class="ok">Это уже твой ник ✅</div>`;  
+    return;  
+  }  
+  const res = await checkUsernameAvailable(val);  
+  if(!res.ok){  
+    $("profileMsg").innerHTML = `<div class="err">Ник занят ❌</div>`;  
+    return;  
+  }  
+  claimUsername(val);  
+  nick = val;  
+  Store.set("nick", nick);  
+  syncProfileUI();  
+  publishPresence();  
+  $("profileMsg").innerHTML = `<div class="ok">Ник изменён ✅</div>`;  
+};  
+  
+$("getBadgeBtn").onclick = ()=>{  
+  $("verifyMsg").innerHTML = "";  
+  if(hasBadge){  
+    $("verifyMsg").innerHTML = `<div class="ok">Галочка уже есть ✅</div>`;  
+    return;  
+  }  
+  const v = $("verifyInput").value.trim().toLowerCase();  
+  if(v === SECRET_BADGE_CODE){  
+    hasBadge = true;  
+    Store.set("hasBadge","true");  
+    syncProfileUI();  
+    publishPresence();  
+    $("verifyMsg").innerHTML = `<div class="ok">Красная галочка получена ✅</div>`;  
+  }else{  
+    $("verifyMsg").innerHTML = `<div class="err">Неверный код</div>`;  
+  }  
+};  
+  
+// Premium buy (демо)  
+$("buyPremiumBtn").onclick = ()=>{  
+  isPremium = true;  
+  Store.set("isPremium","true");  
+  // премиум номер  
+  setNumber(PREMIUM_NUMBER);  
+  syncProfileUI();  
+  $("premiumMsg").innerHTML = `<div class="ok">💎 Premium активирован! Номер: <b>${esc(virtualNumber)}</b></div>`;  
+};  
+$("removePremiumBtn").onclick = ()=>{  
+  isPremium = false;  
+  Store.set("isPremium","false");  
+  // вернём обычный номер, если он был премиумом  
+  if(virtualNumber === PREMIUM_NUMBER){  
+    setNumber("+888 888 888");  
+  }  
+  syncProfileUI();  
+  $("premiumMsg").innerHTML = `<div class="ok">Premium отключён</div>`;  
+};  
+  
+// Promocodes  
+$("activatePromo").onclick = ()=>{  
+  const code = $("promoInput").value.trim().toUpperCase();  
+  $("promoMsg").innerHTML = "";  
+  
+  if(code === "EXTRAPILO"){  
+    if(isPremium){  
+      $("promoMsg").innerHTML = `<div class="err">Premium уже активирован</div>`;  
+      return;  
+    }  
+    isPremium = true;  
+    Store.set("isPremium","true");  
+    setNumber(PREMIUM_NUMBER);  
+    syncProfileUI();  
+    $("promoMsg").innerHTML = `<div class="ok">💎 Premium Extra активирован промокодом!</div>`;  
+    return;  
+  }  
+  
+  if(code === "EXSTRONEW"){  
+    setNumber("+20 000 000 000");  
+    syncProfileUI();  
+    $("promoMsg").innerHTML = `<div class="ok">📱 Номер +20 получен!</div>`;  
+    return;  
+  }  
+  
+  $("promoMsg").innerHTML = `<div class="err">Неверный промокод</div>`;  
+};  
+  
+/* =========================  
+   INIT  
+========================= */  
+setActiveTab("tabChats");  
+showView("rooms");  
+renderRooms();  
+renderChannels();  
+syncProfileUI();  
+connectToBroker(0);  
+</script>  
+</body>  
+</html>  
